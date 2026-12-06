@@ -34,7 +34,7 @@
     "@forsakringskassan/semantic-release-monorepo-config": "3.12.15",
     "@html-validate/release-scripts": "6.10.0",
     "lerna": "9.0.7",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "rimraf": "6.1.4",
     "typescript": "5.9.3"
   },

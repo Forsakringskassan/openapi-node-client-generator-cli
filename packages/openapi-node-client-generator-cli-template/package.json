@@ -67,7 +67,7 @@
     "dts-bundle-generator": "10.0.0",
     "esbuild": "0.28.2",
     "esbuild-plugin-esm-cjs-shim": "0.1.0",
-    "glob": "11.1.0",
+    "glob": "15.0.3",
     "npm-run-all2": "9.1.0",
     "prettier": "3.10.2",
     "typescript": "5.9.3",

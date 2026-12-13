@@ -63,7 +63,7 @@
   "devDependencies": {
     "@forsakringskassan/apimock-express": "4.4.0",
     "@forsakringskassan/prettier-config": "3.7.17",
-    "@types/node": "24.19.4",
+    "@types/node": "24.19.5",
     "dts-bundle-generator": "10.0.0",
     "esbuild": "0.28.2",
     "esbuild-plugin-esm-cjs-shim": "0.1.0",

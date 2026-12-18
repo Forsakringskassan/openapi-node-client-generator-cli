@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2.7.0 (2026-12-18)
+
+### Features
+
+* **deps:** support @forsakringskassan/apimock-express v4 43b4469
+
 ## 2.6.3 (2026-11-19)
 
 ### Bug Fixes

@@ -1,6 +1,6 @@
 {
   "name": "@forsakringskassan/openapi-node-client-generator-cli-template",
-  "version": "2.6.3",
+  "version": "2.7.0",
   "description": "Template files",
   "keywords": [
     "openapi"
@@ -58,7 +58,7 @@
   },
   "prettier": "@forsakringskassan/prettier-config",
   "dependencies": {
-    "@forsakringskassan/openapi-node-generator-cli-npm": "2.6.3"
+    "@forsakringskassan/openapi-node-generator-cli-npm": "2.7.0"
   },
   "devDependencies": {
     "@forsakringskassan/apimock-express": "4.4.0",

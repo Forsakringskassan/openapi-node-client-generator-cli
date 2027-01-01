@@ -19,9 +19,10 @@
   "scripts": {
     "build": "lerna run build",
     "lerna": "lerna",
-    "test": "npm run test-generator-cli && npm run test-cli-npm && npm run test-template-repo",
+    "test": "npm run test-generator-cli && npm run test-cli-npm && npm run test-breadcrumb && npm run test-template-repo",
     "test-generator-cli": "npm run openapi-node-client-generator-cli -- --dry-run --package-name X --package-version Y",
     "test-cli-npm": "npm run openapi-node-generator-cli-npm -- version",
+    "test-breadcrumb": "npm run test --workspace=@forsakringskassan/openapi-node-client-generator-cli-template",
     "test-template-repo": "./verify-with-template.sh",
     "openapi-node-client-generator-cli": "npm exec --workspace=@forsakringskassan/openapi-node-client-generator-cli -- openapi-node-client-generator-cli",
     "openapi-node-generator-cli-npm": "npm exec --workspace=@forsakringskassan/openapi-node-generator-cli-npm -- openapi-node-generator-cli-npm",

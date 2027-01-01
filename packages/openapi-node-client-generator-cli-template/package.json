@@ -47,6 +47,8 @@
     "prebuild": "npm run prettier:write",
     "build": "run-s generate:* && cp openapi.yaml dist",
     "postbuild": "tsc",
+    "pretest": "npm run build",
+    "test": "node --test test/",
     "generate:javascript-closure-angular": "openapi-node-generator-cli-npm generate -g javascript-closure-angular -i openapi.yaml -o dist/javascript-closure-angular --additional-properties useEs6=true",
     "generate:typescript-fetch": "openapi-node-generator-cli-npm generate -g typescript-fetch -t template/typescript-fetch -i openapi.yaml -o typescript-fetch --additional-properties supportsES6=true,typescriptThreePlus=true",
     "generate:openapi-complete-spec": "openapi-node-generator-cli-npm generate -g openapi-yaml -i openapi.yaml -o dist/openapi-complete-spec",

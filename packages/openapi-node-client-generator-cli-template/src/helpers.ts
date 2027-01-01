@@ -1,7 +1,7 @@
 export function findCookie(name: string): string | undefined {
     /* handle when document or cookie does not exist, e.g. when DOM isn't
      * present */
-    if (!document?.cookie) {
+    if (typeof document === "undefined" || !document.cookie) {
         return undefined;
     }
 

@@ -14,6 +14,27 @@ const require = createRequire(import.meta.url);
 
 const GENERATOR_CLI_NPM_PACKAGE = "@forsakringskassan/openapi-node-generator-cli-npm";
 
+/* Files and directories this CLI writes into the target repository, either
+ * directly (the template) or via `npm install`/`npm run build` in it. None
+ * of these need to be committed since they are fully reproducible from the
+ * OpenAPI spec file by re-running this CLI. */
+const REQUIRED_GITIGNORE_PATTERNS = [
+    "node_modules",
+    "package-lock.json",
+    "package.json",
+    "dist",
+    "typescript-fetch",
+    "build.mjs",
+    "dts-config.js",
+    "src/helpers.ts",
+    "template",
+    "tsconfig.json",
+];
+
+const GITIGNORE_BLOCK_START =
+    "# >>> openapi-node-client-generator-cli: generated files, do not commit >>>";
+const GITIGNORE_BLOCK_END = "# <<< openapi-node-client-generator-cli <<<";
+
 const pkg = JSON.parse(
     fs.readFileSync(new URL("./package.json", import.meta.url), "utf-8"),
 );
@@ -84,6 +105,76 @@ async function run({ packageName, packageVersion, packageUrl, dryRun, openapiSpe
     fs.writeFileSync(createdPkgJsonPath, JSON.stringify(createdPkg, null, 2), "utf-8");
 
     console.log(`Patched ${createdPkgJsonPath}`);
+
+    const gitignorePath = path.join(targetFolder, ".gitignore");
+    updateGitignore(gitignorePath, REQUIRED_GITIGNORE_PATTERNS);
+
+    console.log(`Updated ${gitignorePath}`);
+}
+
+/**
+ * Ensures every pattern in `requiredPatterns` is present in the .gitignore
+ * at `gitignorePath`, without touching anything else already in that file.
+ *
+ * Patterns already covered by the file (inside or outside the managed
+ * block) are left where they are. Missing ones are (re)written into a single
+ * marker-delimited block, so a later run that no longer requires a pattern
+ * removes it again, while hand-written content is never touched.
+ */
+function updateGitignore(gitignorePath, requiredPatterns) {
+    const existing = fs.existsSync(gitignorePath)
+        ? fs.readFileSync(gitignorePath, "utf-8")
+        : "";
+    const lines = existing.split(/\r?\n/);
+
+    const normalize = (line) => line.trim().replace(/\/+$/, "");
+
+    const blockStart = lines.indexOf(GITIGNORE_BLOCK_START);
+    const blockEnd = lines.indexOf(GITIGNORE_BLOCK_END);
+    const hasBlock = blockStart !== -1 && blockEnd !== -1 && blockEnd > blockStart;
+
+    const linesOutsideBlock = hasBlock
+        ? [...lines.slice(0, blockStart), ...lines.slice(blockEnd + 1)]
+        : lines;
+    const patternsOutsideBlock = new Set(
+        linesOutsideBlock.map(normalize).filter(Boolean),
+    );
+
+    const missingPatterns = requiredPatterns.filter(
+        (pattern) => !patternsOutsideBlock.has(normalize(pattern)),
+    );
+
+    const before = hasBlock ? lines.slice(0, blockStart) : lines;
+    const after = hasBlock ? lines.slice(blockEnd + 1) : [];
+    while (before.length > 0 && before[before.length - 1] === "") {
+        before.pop();
+    }
+
+    if (missingPatterns.length === 0) {
+        if (!hasBlock) {
+            /* nothing required is missing, and nothing to clean up */
+            return;
+        }
+        fs.writeFileSync(
+            gitignorePath,
+            [...before, ...after].join("\n").replace(/\n*$/, "\n"),
+            "utf-8",
+        );
+        return;
+    }
+
+    const block = [GITIGNORE_BLOCK_START, ...missingPatterns, GITIGNORE_BLOCK_END];
+    const newLines = [
+        ...before,
+        ...(before.length > 0 ? [""] : []),
+        ...block,
+        ...after,
+    ];
+    fs.writeFileSync(
+        gitignorePath,
+        newLines.join("\n").replace(/\n*$/, "\n"),
+        "utf-8",
+    );
 }
 
 function resolveInstalledVersion(packageName) {

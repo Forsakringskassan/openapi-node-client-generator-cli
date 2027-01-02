@@ -9,7 +9,8 @@ rm -rf template/node_modules \
     template/openapitools.json \
     template/README.md \
     template/openapi.yaml \
-    template/src/mock
+    template/src/mock \
+    template/test
 
 echo "Copied template files:"
 find template
